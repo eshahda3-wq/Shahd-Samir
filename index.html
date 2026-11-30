@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة النتائج ولجنة الرأفة</title>
+    <!-- Bootstrap 5 RTL CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            
+            <!-- البطاقة الرئيسية -->
+            <div class="main-card shadow-lg border-0 overflow-hidden">
+                
+                <!-- الهيدر بتدرج لوني مميز -->
+                <div class="custom-header text-white text-center py-4 px-3">
+                    <div class="header-icon mb-2">
+                        <i class="bi bi-mortarboard-fill fs-1"></i>
+                    </div>
+                    <h2 class="fw-bold mb-1">نظام إدارة النتائج الأكاديمية</h2>
+                    <p class="mb-0 opacity-75 small">منصة رصد الدرجات الذكية ومعالجة حالات لجنة الرأفة</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5 bg-white">
+
+                    <!-- صندوق رسائل الخطأ (فارغ ومخفي في البداية) -->
+                    <div id="errorBox" class="alert custom-alert-danger d-none align-items-center mb-4" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill fs-5 me-2"></i>
+                        <span id="errorText"></span>
+                    </div>
+
+                    <!-- قسم إدخال البيانات -->
+                    <div class="form-section p-4 rounded-4 mb-4">
+                        <h6 class="fw-bold text-indigo mb-3">
+                            <i class="bi bi-person-plus-fill me-1"></i> بيانات الطالب والدرجات
+                        </h6>
+                        
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label for="studentName" class="form-label fw-semibold">اسم الطالب</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-person"></i></span>
+                                    <input type="text" id="studentName" class="form-control border-start-0 ps-0" placeholder="أدخل اسم الطالب ثلاثياً...">
+                                </div>
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label for="sub1" class="form-label fw-semibold">المادة الأولى</label>
+                                <input type="number" id="sub1" class="form-control text-center fw-bold" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label for="sub2" class="form-label fw-semibold">المادة الثانية</label>
+                                <input type="number" id="sub2" class="form-control text-center fw-bold" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label for="sub3" class="form-label fw-semibold">المادة الثالثة</label>
+                                <input type="number" id="sub3" class="form-control text-center fw-bold" placeholder="0 - 100">
+                            </div>
+
+                            <div class="col-6 col-md-3">
+                                <label for="attendance" class="form-label fw-semibold">نسبة الحضور %</label>
+                                <input type="number" id="attendance" class="form-control text-center fw-bold" placeholder="0 - 100">
+                            </div>
+                        </div>
+
+                        <!-- أزرار التحكم -->
+                        <div class="row g-3 mt-3">
+                            <div class="col-md-6">
+                                <button id="addStudentBtn" class="btn btn-indigo w-100 py-2 fw-bold shadow-sm">
+                                    <i class="bi bi-plus-circle-fill me-1"></i> إضافة طالب
+                                </button>
+                            </div>
+                            <div class="col-md-6">
+                                <button id="mercyBtn" class="btn btn-amber w-100 py-2 fw-bold shadow-sm">
+                                    <i class="bi bi-magic me-1"></i> تفعيل لجنة الرأفة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- مناطق العرض (القائمة والتقرير) -->
+                    <div class="row g-4">
+                        <!-- قائمة الطلاب -->
+                        <div class="col-md-6">
+                            <div class="display-card h-100 rounded-4 p-3">
+                                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                                    <h6 class="fw-bold text-dark mb-0">
+                <i class="bi bi-people-fill text-indigo me-1"></i> الطلاب المسجلون بنجاح
+    </h6>
+    <div class="d-flex align-items-center gap-2">
+        <span id="studentsCountBadge" class="badge rounded-pill bg-indigo-soft text-indigo">0</span>
+        <button id="clearStorageBtn" type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-2" title="مسح جميع البيانات المحفوظة">
+            <i class="bi bi-trash3 me-1"></i> مسح
+        </button>
+    </div>
+</div>
+                <span id="studentsCountBadge" class="badge rounded-pill bg-indigo-soft text-indigo">0</span>
+                                </div>
+                                <div id="studentsListBox" class="min-box pe-1">
+                                    <div class="empty-state text-center py-4 text-muted">
+                                        <i class="bi bi-inbox fs-2 d-block mb-1 opacity-50"></i>
+                                        <span class="small">لم يتم إضافة أي طالب حتى الآن</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- التقرير النهائي للجنة الرأفة -->
+                        <div class="col-md-6">
+                            <div class="display-card h-100 rounded-4 p-3">
+                                <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+                                    <h6 class="fw-bold text-dark mb-0">
+                                        <i class="bi bi-file-earmark-bar-graph-fill text-amber me-1"></i> تقرير لجنة الرأفة
+                                    </h6>
+                                </div>
+                                <div id="mercyReportBox" class="min-box">
+                                    <div class="empty-state text-center py-4 text-muted">
+                                        <i class="bi bi-clipboard-check fs-2 d-block mb-1 opacity-50"></i>
+                                        <span class="small">اضغط على "تفعيل لجنة الرأفة" لإصدار التقرير</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
+
+</html>
