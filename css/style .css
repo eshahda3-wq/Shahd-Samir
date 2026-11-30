@@ -1,0 +1,152 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+
+:root {
+    --primary-indigo: #4f46e5;
+    --primary-dark: #3730a3;
+    --indigo-soft: #eef2ff;
+    --amber-color: #f59e0b;
+    --amber-dark: #d97706;
+    --emerald-color: #10b981;
+    --bg-gradient: linear-gradient(135deg, #f0f4ff 0%, #e0e7ff 100%);
+    --header-gradient: linear-gradient(135deg, #4338ca 0%, #6366f1 50%, #0ea5e9 100%);
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    color: #1e293b;
+}
+
+.main-card {
+    border-radius: 1.5rem;
+}
+
+/* تصميم الهيدر */
+.custom-header {
+    background: var(--header-gradient);
+    position: relative;
+}
+
+.header-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(6px);
+    border-radius: 50%;
+}
+
+/* قسم الإدخال */
+.form-section {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.text-indigo {
+    color: var(--primary-indigo);
+}
+
+.text-amber {
+    color: var(--amber-dark);
+}
+
+.bg-indigo-soft {
+    background-color: var(--indigo-soft);
+}
+
+/* الحقول */
+.form-control {
+    border-radius: 0.65rem;
+    border: 1.5px solid #cbd5e1;
+    padding: 0.6rem 0.85rem;
+    transition: all 0.25s ease;
+}
+
+.form-control:focus {
+    border-color: var(--primary-indigo);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12);
+}
+
+.input-group-text {
+    border-radius: 0.65rem;
+    border: 1.5px solid #cbd5e1;
+}
+
+/* الأزرار المخصصة */
+.btn-indigo {
+    background-color: var(--primary-indigo);
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    transition: all 0.25s ease;
+}
+
+.btn-indigo:hover {
+    background-color: var(--primary-dark);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(79, 70, 229, 0.3) !important;
+}
+
+.btn-amber {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    color: #fff;
+    border: none;
+    border-radius: 0.75rem;
+    transition: all 0.25s ease;
+}
+
+.btn-amber:hover {
+    background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(245, 158, 11, 0.3) !important;
+}
+
+/* صناديق العرض */
+.display-card {
+    background-color: #ffffff;
+    border: 1.5px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+}
+
+.min-box {
+    min-height: 180px;
+    max-height: 290px;
+    overflow-y: auto;
+}
+
+/* بطاقة كل طالب داخل القائمة */
+.student-item {
+    background-color: #f8fafc;
+    border-right: 4px solid var(--primary-indigo);
+    border-radius: 0.6rem;
+    transition: transform 0.2s ease;
+}
+
+.student-item:hover {
+    transform: translateX(-3px);
+    background-color: var(--indigo-soft);
+}
+
+/* صندوق الخطأ */
+.custom-alert-danger {
+    background-color: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-right: 5px solid #ef4444;
+    border-radius: 0.75rem;
+    font-weight: 600;
+}
+
+/* تخصيص السكرول بار */
+.min-box::-webkit-scrollbar {
+    width: 6px;
+}
+.min-box::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 10px;
+      }
